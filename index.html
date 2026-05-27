@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注音大挑戰 — 50題練習</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --paper: #f5f0e8;
+    --paper2: #ede7d6;
+    --accent: #c0392b;
+    --accent2: #8b1a12;
+    --gold: #c9941a;
+    --muted: #7a6a52;
+    --success-bg: #e8f5e0;
+    --success-border: #4a7c3f;
+    --error-bg: #fce8e6;
+    --error-border: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(192,57,43,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(201,148,26,0.08) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9941a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ── Header ── */
+  .site-header {
+    text-align: center;
+    padding: 3rem 1rem 1.5rem;
+    position: relative;
+  }
+  .site-header::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+  .site-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+  }
+  .site-title span { color: var(--accent); }
+  .site-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── Progress bar ── */
+  .progress-wrap {
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    padding: 0 1.5rem;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--paper2);
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── Card ── */
+  .quiz-card {
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    padding: 0 1.5rem;
+  }
+  .card-inner {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 16px;
+    padding: 2.5rem 2rem 2rem;
+    box-shadow: 0 2px 24px rgba(26,18,9,0.07), 0 1px 4px rgba(26,18,9,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-inner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+  }
+
+  .q-number {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .char-display {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(5rem, 14vw, 8rem);
+    font-weight: 900;
+    text-align: center;
+    line-height: 1;
+    color: var(--ink);
+    margin: 0.3rem 0 0.6rem;
+    animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+
+  .category-tag {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .category-tag span {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    background: var(--paper2);
+    border-radius: 20px;
+    padding: 3px 14px;
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .opt {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.35rem;
+    padding: 14px 10px;
+    text-align: center;
+    background: var(--paper);
+    border: 1.5px solid rgba(0,0,0,0.1);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+    position: relative;
+    overflow: hidden;
+  }
+  .opt:hover:not(:disabled) {
+    background: var(--paper2);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(192,57,43,0.12);
+  }
+  .opt:active:not(:disabled) { transform: scale(0.97); }
+  .opt.correct {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: #2d5a1e;
+    font-weight: 700;
+  }
+  .opt.wrong {
+    background: var(--error-bg);
+    border-color: var(--error-border);
+    color: var(--accent2);
+  }
+  .opt:disabled { cursor: default; }
+
+  .feedback-row {
+    min-height: 36px;
+    margin-top: 1.2rem;
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    animation: fadeUp 0.25s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .feedback-row.ok { color: #2d5a1e; }
+  .feedback-row.ng { color: var(--accent2); }
+
+  .next-btn {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 13px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: none;
+    transition: background 0.15s;
+  }
+  .next-btn:hover { background: var(--accent2); }
+
+  /* ── Stats bar ── */
+  .stats-bar {
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 10px;
+  }
+  .stat-pill {
+    flex: 1;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .stat-pill .num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .stat-pill .label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+  }
+  .stat-pill.good .num { color: #2d5a1e; }
+  .stat-pill.bad  .num { color: var(--accent); }
+
+  /* ── Result screen ── */
+  .result-screen {
+    display: none;
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+  }
+  .result-inner {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: 0 2px 24px rgba(26,18,9,0.07);
+    position: relative;
+    overflow: hidden;
+  }
+  .result-inner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--accent));
+  }
+  .result-emoji { font-size: 4rem; margin-bottom: 1rem; }
+  .result-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+  }
+  .result-score {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin: 1rem 0 0.3rem;
+  }
+  .result-score span { font-size: 1.5rem; color: var(--muted); }
+  .result-grade {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    letter-spacing: 0.06em;
+  }
+  .wrong-list { text-align: left; margin-top: 1.5rem; }
+  .wrong-list h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.08em;
+  }
+  .wrong-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--paper);
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+  }
+  .wrong-char {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    min-width: 2rem;
+  }
+  .wrong-ans { color: var(--success-border); font-weight: 500; }
+  .wrong-given { color: var(--accent); font-size: 0.82rem; }
+
+  .restart-btn {
+    margin-top: 2rem;
+    padding: 13px 40px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .restart-btn:hover { background: var(--accent2); }
+
+  /* ── Mode tabs ── */
+  .mode-tabs {
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    padding: 6px 18px;
+    border-radius: 20px;
+    border: 1.5px solid rgba(0,0,0,0.12);
+    background: transparent;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .tab:hover { border-color: var(--accent); color: var(--accent); }
+  .tab.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ── Decorative seal ── */
+  .seal {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 52px;
+    height: 52px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.05em;
+    writing-mode: vertical-rl;
+    opacity: 0.75;
+    pointer-events: none;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-title">注音<span>大挑戰</span></div>
+  <div class="site-sub">50 題 · 四種難度 · 即時計分</div>
+</header>
+
+<div class="mode-tabs" id="modeTabs">
+  <button class="tab active" onclick="setMode('all',this)">全部混合</button>
+  <button class="tab" onclick="setMode('easy',this)">基礎（一、二年級）</button>
+  <button class="tab" onclick="setMode('medium',this)">進階（三至五年級）</button>
+  <button class="tab" onclick="setMode('hard',this)">挑戰（高年級）</button>
+  <button class="tab" onclick="setMode('tones',this)">聲調辨析</button>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-meta">
+    <span id="qLabel">第 1 題 / 共 50 題</span>
+    <span id="pctLabel">0%</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-pill good"><div class="num" id="sCorrect">0</div><div class="label">答對</div></div>
+  <div class="stat-pill bad"><div class="num" id="sWrong">0</div><div class="label">答錯</div></div>
+  <div class="stat-pill"><div class="num" id="sLeft">50</div><div class="label">剩餘</div></div>
+  <div class="stat-pill"><div class="num" id="sAcc">—</div><div class="label">正確率</div></div>
+</div>
+
+<div class="quiz-card" id="quizCard">
+  <div class="card-inner">
+    <div class="q-number" id="qNum">QUESTION 01</div>
+    <div class="char-display" id="charDisp">字</div>
+    <div class="category-tag"><span id="catTag">基礎</span></div>
+    <div class="options-grid" id="optGrid"></div>
+    <div class="feedback-row" id="feedback"></div>
+    <button class="next-btn" id="nextBtn" onclick="next()">下一題 →</button>
+  </div>
+</div>
+
+<div class="result-screen" id="resultScreen">
+  <div class="result-inner">
+    <div class="result-emoji" id="resEmoji">🏆</div>
+    <div class="result-title" id="resTitle">太厲害了！</div>
+    <div class="result-score" id="resScore">50<span> / 50</span></div>
+    <div class="result-grade" id="resGrade">滿分 · 注音小達人</div>
+    <div class="wrong-list" id="wrongList"></div>
+    <button class="restart-btn" onclick="restart()">再挑戰一次</button>
+  </div>
+</div>
+
+<div class="seal">注音</div>
+
+<script>
+const BANK = {
+  easy: [
+    {char:'大',ans:'ㄉㄚˋ',opts:['ㄉㄚˋ','ㄊㄚˋ','ㄉㄚ','ㄉㄚˇ'],cat:'基礎'},
+    {char:'小',ans:'ㄒㄧㄠˇ',opts:['ㄒㄧㄠˇ','ㄒㄧㄠ','ㄒㄧㄠˋ','ㄒㄧˇ'],cat:'基礎'},
+    {char:'山',ans:'ㄕㄢ',opts:['ㄕㄢ','ㄕㄣ','ㄕㄤ','ㄒㄧㄢ'],cat:'基礎'},
+    {char:'水',ans:'ㄕㄨㄟˇ',opts:['ㄕㄨㄟˇ','ㄕㄨㄟ','ㄕㄨㄟˋ','ㄓㄨㄟˇ'],cat:'基礎'},
+    {char:'火',ans:'ㄏㄨㄛˇ',opts:['ㄏㄨㄛˇ','ㄏㄨㄛ','ㄏㄨㄛˋ','ㄏㄨㄚˇ'],cat:'基礎'},
+    {char:'木',ans:'ㄇㄨˋ',opts:['ㄇㄨˋ','ㄇㄨ','ㄇㄨˇ','ㄅㄨˋ'],cat:'基礎'},
+    {char:'土',ans:'ㄊㄨˇ',opts:['ㄊㄨˇ','ㄊㄨ','ㄊㄨˋ','ㄉㄨˇ'],cat:'基礎'},
+    {char:'日',ans:'ㄖˋ',opts:['ㄖˋ','ㄖˊ','ㄦˋ','ㄌˋ'],cat:'基礎'},
+    {char:'月',ans:'ㄩㄝˋ',opts:['ㄩㄝˋ','ㄩㄝˊ','ㄩㄝˇ','ㄩㄝ'],cat:'基礎'},
+    {char:'貓',ans:'ㄇㄠ',opts:['ㄇㄠ','ㄇㄟ','ㄇㄡ','ㄇㄤ'],cat:'基礎'},
+    {char:'狗',ans:'ㄍㄡˇ',opts:['ㄍㄡˇ','ㄍㄡ','ㄍㄡˋ','ㄎㄡˇ'],cat:'基礎'},
+    {char:'書',ans:'ㄕㄨ',opts:['ㄕㄨ','ㄕㄡ','ㄓㄨ','ㄕㄜ'],cat:'基礎'},
+    {char:'花',ans:'ㄏㄨㄚ',opts:['ㄏㄨㄚ','ㄏㄨㄛ','ㄏㄨㄞ','ㄏㄨㄤ'],cat:'基礎'},
+    {char:'門',ans:'ㄇㄣˊ',opts:['ㄇㄣˊ','ㄇㄣ','ㄇㄣˇ','ㄇㄧㄣˊ'],cat:'基礎'},
+    {char:'手',ans:'ㄕㄡˇ',opts:['ㄕㄡˇ','ㄕㄡ','ㄕㄡˋ','ㄓㄡˇ'],cat:'基礎'},
+    {char:'腳',ans:'ㄐㄧㄠˇ',opts:['ㄐㄧㄠˇ','ㄐㄧㄠ','ㄐㄧㄠˋ','ㄐㄩㄝˇ'],cat:'基礎'},
+    {char:'眼',ans:'ㄧㄢˇ',opts:['ㄧㄢˇ','ㄧㄢ','ㄧㄢˋ','ㄧㄢˊ'],cat:'基礎'},
+    {char:'耳',ans:'ㄦˇ',opts:['ㄦˇ','ㄦ','ㄦˋ','ㄦˊ'],cat:'基礎'},
+    {char:'魚',ans:'ㄩˊ',opts:['ㄩˊ','ㄧˊ','ㄩˇ','ㄩˋ'],cat:'基礎'},
+    {char:'鳥',ans:'ㄋㄧㄠˇ',opts:['ㄋㄧㄠˇ','ㄋㄧㄠ','ㄋㄧㄠˋ','ㄌㄧㄠˇ'],cat:'基礎'},
+  ],
+  medium: [
+    {char:'學',ans:'ㄒㄩㄝˊ',opts:['ㄒㄩㄝˊ','ㄒㄩˊ','ㄒㄩㄝˋ','ㄒㄧㄝˊ'],cat:'進階'},
+    {char:'愛',ans:'ㄞˋ',opts:['ㄞˋ','ㄟˋ','ㄞˊ','ㄧˋ'],cat:'進階'},
+    {char:'朋',ans:'ㄆㄥˊ',opts:['ㄆㄥˊ','ㄆㄥ','ㄅㄥˊ','ㄆㄧㄥˊ'],cat:'進階'},
+    {char:'友',ans:'ㄧㄡˇ',opts:['ㄧㄡˇ','ㄧㄡ','ㄧㄡˋ','ㄧㄡˊ'],cat:'進階'},
+    {char:'笑',ans:'ㄒㄧㄠˋ',opts:['ㄒㄧㄠˋ','ㄒㄧㄠˇ','ㄒㄧㄠ','ㄒㄧㄠˊ'],cat:'進階'},
+    {char:'哭',ans:'ㄎㄨ',opts:['ㄎㄨ','ㄎㄨˊ','ㄎㄨˇ','ㄎㄨˋ'],cat:'進階'},
+    {char:'跑',ans:'ㄆㄠˇ',opts:['ㄆㄠˇ','ㄆㄠ','ㄆㄠˋ','ㄅㄠˇ'],cat:'進階'},
+    {char:'走',ans:'ㄗㄡˇ',opts:['ㄗㄡˇ','ㄗㄡ','ㄗㄡˋ','ㄗㄡˊ'],cat:'進階'},
+    {char:'唱',ans:'ㄔㄤˋ',opts:['ㄔㄤˋ','ㄔㄤ','ㄔㄤˊ','ㄔㄤˇ'],cat:'進階'},
+    {char:'聽',ans:'ㄊㄧㄥ',opts:['ㄊㄧㄥ','ㄊㄧㄥˊ','ㄊㄧㄥˇ','ㄊㄧㄥˋ'],cat:'進階'},
+    {char:'讀',ans:'ㄉㄨˊ',opts:['ㄉㄨˊ','ㄉㄨ','ㄉㄨˇ','ㄉㄨˋ'],cat:'進階'},
+    {char:'寫',ans:'ㄒㄧㄝˇ',opts:['ㄒㄧㄝˇ','ㄒㄧㄝ','ㄒㄧㄝˋ','ㄒㄩㄝˇ'],cat:'進階'},
+    {char:'飛',ans:'ㄈㄟ',opts:['ㄈㄟ','ㄈㄟˊ','ㄈㄟˇ','ㄈㄟˋ'],cat:'進階'},
+    {char:'游',ans:'ㄧㄡˊ',opts:['ㄧㄡˊ','ㄧㄡ','ㄧㄡˇ','ㄧㄡˋ'],cat:'進階'},
+    {char:'跳',ans:'ㄊㄧㄠˋ',opts:['ㄊㄧㄠˋ','ㄊㄧㄠ','ㄊㄧㄠˇ','ㄊㄧㄠˊ'],cat:'進階'},
+    {char:'想',ans:'ㄒㄧㄤˇ',opts:['ㄒㄧㄤˇ','ㄒㄧㄤ','ㄒㄧㄤˋ','ㄒㄧㄤˊ'],cat:'進階'},
+    {char:'說',ans:'ㄕㄨㄛ',opts:['ㄕㄨㄛ','ㄕㄨㄛˊ','ㄕㄨㄛˇ','ㄕㄨㄛˋ'],cat:'進階'},
+    {char:'問',ans:'ㄨㄣˋ',opts:['ㄨㄣˋ','ㄨㄣ','ㄨㄣˊ','ㄨㄣˇ'],cat:'進階'},
+    {char:'答',ans:'ㄉㄚˊ',opts:['ㄉㄚˊ','ㄉㄚ','ㄉㄚˇ','ㄉㄚˋ'],cat:'進階'},
+    {char:'找',ans:'ㄓㄠˇ',opts:['ㄓㄠˇ','ㄓㄠ','ㄓㄠˋ','ㄓㄠˊ'],cat:'進階'},
+  ],
+  hard: [
+    {char:'粽',ans:'ㄗㄨㄥˋ',opts:['ㄗㄨㄥˋ','ㄗㄨㄥ','ㄓㄨㄥˋ','ㄘㄨㄥˋ'],cat:'挑戰'},
+    {char:'膝',ans:'ㄒㄧ',opts:['ㄒㄧ','ㄒㄧˊ','ㄒㄧˇ','ㄑㄧ'],cat:'挑戰'},
+    {char:'蟬',ans:'ㄔㄢˊ',opts:['ㄔㄢˊ','ㄔㄢ','ㄓㄢˊ','ㄔㄣˊ'],cat:'挑戰'},
+    {char:'殷',ans:'ㄧㄣ',opts:['ㄧㄣ','ㄧㄢ','ㄧㄣˋ','ㄧㄥ'],cat:'挑戰'},
+    {char:'蹣',ans:'ㄆㄢˊ',opts:['ㄆㄢˊ','ㄇㄢˊ','ㄆㄢˋ','ㄅㄢˊ'],cat:'挑戰'},
+    {char:'晦',ans:'ㄏㄨㄟˋ',opts:['ㄏㄨㄟˋ','ㄏㄨㄟ','ㄏㄨㄟˊ','ㄏㄨㄟˇ'],cat:'挑戰'},
+    {char:'瞥',ans:'ㄆㄧㄝ',opts:['ㄆㄧㄝ','ㄆㄧˊ','ㄅㄧㄝ','ㄆㄧㄝˋ'],cat:'挑戰'},
+    {char:'瓊',ans:'ㄑㄩㄥˊ',opts:['ㄑㄩㄥˊ','ㄑㄩㄥ','ㄎㄨㄥˊ','ㄑㄧㄥˊ'],cat:'挑戰'},
+    {char:'矗',ans:'ㄔㄨˋ',opts:['ㄔㄨˋ','ㄓㄨˋ','ㄔㄨ','ㄔㄨˊ'],cat:'挑戰'},
+    {char:'饕',ans:'ㄊㄠ',opts:['ㄊㄠ','ㄊㄠˊ','ㄊㄠˇ','ㄊㄠˋ'],cat:'挑戰'},
+    {char:'囁',ans:'ㄋㄧㄝˋ',opts:['ㄋㄧㄝˋ','ㄋㄧㄝˊ','ㄋㄧㄝ','ㄌㄧㄝˋ'],cat:'挑戰'},
+    {char:'攢',ans:'ㄗㄢˇ',opts:['ㄗㄢˇ','ㄘㄨㄢˊ','ㄗㄢˋ','ㄘㄨㄢˋ'],cat:'挑戰'},
+    {char:'黷',ans:'ㄉㄨˊ',opts:['ㄉㄨˊ','ㄉㄨ','ㄓㄨˊ','ㄊㄨˊ'],cat:'挑戰'},
+    {char:'懺',ans:'ㄔㄢˋ',opts:['ㄔㄢˋ','ㄔㄢ','ㄔㄢˊ','ㄘㄢˋ'],cat:'挑戰'},
+    {char:'罄',ans:'ㄑㄧㄥˋ',opts:['ㄑㄧㄥˋ','ㄑㄧㄥ','ㄑㄧㄥˊ','ㄑㄧㄥˇ'],cat:'挑戰'},
+    {char:'謁',ans:'ㄧㄝˋ',opts:['ㄧㄝˋ','ㄧㄝˊ','ㄧㄝ','ㄩㄝˋ'],cat:'挑戰'},
+    {char:'斂',ans:'ㄌㄧㄢˇ',opts:['ㄌㄧㄢˇ','ㄌㄧㄢ','ㄌㄧㄢˋ','ㄌㄧㄢˊ'],cat:'挑戰'},
+    {char:'囿',ans:'ㄧㄡˋ',opts:['ㄧㄡˋ','ㄧㄡˇ','ㄧㄡˊ','ㄧㄡ'],cat:'挑戰'},
+    {char:'崢',ans:'ㄓㄥ',opts:['ㄓㄥ','ㄓㄥˊ','ㄓㄥˇ','ㄔㄥ'],cat:'挑戰'},
+    {char:'嶸',ans:'ㄖㄨㄥˊ',opts:['ㄖㄨㄥˊ','ㄖㄨㄥ','ㄖㄨㄥˇ','ㄌㄨㄥˊ'],cat:'挑戰'},
+  ],
+  tones: [
+    {char:'媽',ans:'ㄇㄚ',opts:['ㄇㄚ','ㄇㄚˊ','ㄇㄚˇ','ㄇㄚˋ'],cat:'聲調'},
+    {char:'麻',ans:'ㄇㄚˊ',opts:['ㄇㄚ','ㄇㄚˊ','ㄇㄚˇ','ㄇㄚˋ'],cat:'聲調'},
+    {char:'馬',ans:'ㄇㄚˇ',opts:['ㄇㄚ','ㄇㄚˊ','ㄇㄚˇ','ㄇㄚˋ'],cat:'聲調'},
+    {char:'罵',ans:'ㄇㄚˋ',opts:['ㄇㄚ','ㄇㄚˊ','ㄇㄚˇ','ㄇㄚˋ'],cat:'聲調'},
+    {char:'湯',ans:'ㄊㄤ',opts:['ㄊㄤ','ㄊㄤˊ','ㄊㄤˇ','ㄊㄤˋ'],cat:'聲調'},
+    {char:'糖',ans:'ㄊㄤˊ',opts:['ㄊㄤ','ㄊㄤˊ','ㄊㄤˇ','ㄊㄤˋ'],cat:'聲調'},
+    {char:'躺',ans:'ㄊㄤˇ',opts:['ㄊㄤ','ㄊㄤˊ','ㄊㄤˇ','ㄊㄤˋ'],cat:'聲調'},
+    {char:'燙',ans:'ㄊㄤˋ',opts:['ㄊㄤ','ㄊㄤˊ','ㄊㄤˇ','ㄊㄤˋ'],cat:'聲調'},
+    {char:'飛',ans:'ㄈㄟ',opts:['ㄈㄟ','ㄈㄟˊ','ㄈㄟˇ','ㄈㄟˋ'],cat:'聲調'},
+    {char:'肥',ans:'ㄈㄟˊ',opts:['ㄈㄟ','ㄈㄟˊ','ㄈㄟˇ','ㄈㄟˋ'],cat:'聲調'},
+    {char:'匪',ans:'ㄈㄟˇ',opts:['ㄈㄟ','ㄈㄟˊ','ㄈㄟˇ','ㄈㄟˋ'],cat:'聲調'},
+    {char:'廢',ans:'ㄈㄟˋ',opts:['ㄈㄟ','ㄈㄟˊ','ㄈㄟˇ','ㄈㄟˋ'],cat:'聲調'},
+    {char:'書',ans:'ㄕㄨ',opts:['ㄕㄨ','ㄕㄨˊ','ㄕㄨˇ','ㄕㄨˋ'],cat:'聲調'},
+    {char:'熟',ans:'ㄕㄨˊ',opts:['ㄕㄨ','ㄕㄨˊ','ㄕㄨˇ','ㄕㄨˋ'],cat:'聲調'},
+    {char:'鼠',ans:'ㄕㄨˇ',opts:['ㄕㄨ','ㄕㄨˊ','ㄕㄨˇ','ㄕㄨˋ'],cat:'聲調'},
+    {char:'樹',ans:'ㄕㄨˋ',opts:['ㄕㄨ','ㄕㄨˊ','ㄕㄨˇ','ㄕㄨˋ'],cat:'聲調'},
+    {char:'知',ans:'ㄓ',opts:['ㄓ','ㄓˊ','ㄓˇ','ㄓˋ'],cat:'聲調'},
+    {char:'直',ans:'ㄓˊ',opts:['ㄓ','ㄓˊ','ㄓˇ','ㄓˋ'],cat:'聲調'},
+    {char:'指',ans:'ㄓˇ',opts:['ㄓ','ㄓˊ','ㄓˇ','ㄓˋ'],cat:'聲調'},
+    {char:'志',ans:'ㄓˋ',opts:['ㄓ','ㄓˊ','ㄓˇ','ㄓˋ'],cat:'聲調'},
+  ]
+};
+
+let mode = 'all';
+let questions = [];
+let idx = 0;
+let score = 0;
+let wrongItems = [];
+let answered = false;
+const TOTAL = 50;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function buildPool() {
+  if(mode === 'all') {
+    const combined = [...BANK.easy,...BANK.medium,...BANK.hard,...BANK.tones];
+    return shuffle(combined).slice(0, TOTAL);
+  } else {
+    const src = BANK[mode];
+    let pool = [];
+    while(pool.length < TOTAL) pool = pool.concat(shuffle(src));
+    return pool.slice(0, TOTAL);
+  }
+}
+
+function setMode(m, btn) {
+  mode = m;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  restart();
+}
+
+function restart() {
+  questions = buildPool();
+  idx = 0; score = 0; wrongItems = [];
+  answered = false;
+  document.getElementById('resultScreen').style.display = 'none';
+  document.getElementById('quizCard').style.display = 'block';
+  updateStats();
+  render();
+}
+
+function render() {
+  const q = questions[idx];
+  answered = false;
+
+  const num = String(idx + 1).padStart(2,'0');
+  document.getElementById('qNum').textContent = `QUESTION ${num}`;
+  document.getElementById('charDisp').style.animation = 'none';
+  void document.getElementById('charDisp').offsetWidth;
+  document.getElementById('charDisp').style.animation = '';
+  document.getElementById('charDisp').textContent = q.char;
+  document.getElementById('catTag').textContent = q.cat;
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('feedback').className = 'feedback-row';
+  document.getElementById('nextBtn').style.display = 'none';
+
+  document.getElementById('qLabel').textContent = `第 ${idx+1} 題 / 共 ${TOTAL} 題`;
+  const pct = Math.round((idx / TOTAL) * 100);
+  document.getElementById('pctLabel').textContent = `${pct}%`;
+  document.getElementById('progressFill').style.width = `${pct}%`;
+
+  const grid = document.getElementById('optGrid');
+  grid.innerHTML = '';
+  shuffle([...q.opts]).forEach(o => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.textContent = o;
+    btn.onclick = () => pick(btn, o, q);
+    grid.appendChild(btn);
+  });
+}
+
+function pick(btn, val, q) {
+  if(answered) return;
+  answered = true;
+  const correct = val === q.ans;
+  if(correct) {
+    score++;
+    btn.classList.add('correct');
+    document.getElementById('feedback').textContent = '✓ 答對了！';
+    document.getElementById('feedback').className = 'feedback-row ok';
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.opt').forEach(b => {
+      if(b.textContent === q.ans) b.classList.add('correct');
+    });
+    document.getElementById('feedback').textContent = `✗ 正確答案是 ${q.ans}`;
+    document.getElementById('feedback').className = 'feedback-row ng';
+    wrongItems.push({char: q.char, ans: q.ans, given: val});
+  }
+  document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  document.getElementById('nextBtn').style.display = 'block';
+  updateStats();
+}
+
+function updateStats() {
+  const done = idx;
+  const wrong = done - score;
+  document.getElementById('sCorrect').textContent = score;
+  document.getElementById('sWrong').textContent = wrong < 0 ? 0 : wrong;
+  document.getElementById('sLeft').textContent = TOTAL - done;
+  document.getElementById('sAcc').textContent = done > 0 ? Math.round(score/done*100)+'%' : '—';
+}
+
+function next() {
+  idx++;
+  if(idx >= TOTAL) { showResult(); return; }
+  render();
+  updateStats();
+}
+
+function showResult() {
+  document.getElementById('quizCard').style.display = 'none';
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('pctLabel').textContent = '100%';
+
+  const pct = Math.round(score / TOTAL * 100);
+  let emoji = '🏆', title = '滿分！注音大師', grade = '無懈可擊的表現';
+  if(pct < 60) { emoji = '📖'; title = '繼續加油！'; grade = '再多練習幾次吧'; }
+  else if(pct < 75) { emoji = '💪'; title = '不錯喔！'; grade = '基礎已打穩，繼續衝'; }
+  else if(pct < 90) { emoji = '🌟'; title = '表現很好！'; grade = '離滿分只差一步'; }
+  else if(pct < 100) { emoji = '🏅'; title = '幾乎完美！'; grade = '差一點點就滿分了'; }
+
+  document.getElementById('resEmoji').textContent = emoji;
+  document.getElementById('resTitle').textContent = title;
+  document.getElementById('resScore').innerHTML = `${score}<span> / ${TOTAL}</span>`;
+  document.getElementById('resGrade').textContent = `正確率 ${pct}% · ${grade}`;
+
+  const wl = document.getElementById('wrongList');
+  wl.innerHTML = '';
+  if(wrongItems.length > 0) {
+    const h = document.createElement('h3');
+    h.textContent = `✗ 答錯的字（${wrongItems.length} 題）`;
+    wl.appendChild(h);
+    wrongItems.forEach(w => {
+      const d = document.createElement('div');
+      d.className = 'wrong-item';
+      d.innerHTML = `<span class="wrong-char">${w.char}</span><span class="wrong-ans">正確：${w.ans}</span><span class="wrong-given">你答：${w.given}</span>`;
+      wl.appendChild(d);
+    });
+  }
+
+  document.getElementById('resultScreen').style.display = 'block';
+  updateStats();
+}
+
+restart();
+</script>
+</body>
+</html>
